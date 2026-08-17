@@ -1,0 +1,45 @@
+$date
+	Tue Aug 11 21:01:42 2026
+$end
+$version
+	Icarus Verilog
+$end
+$timescale
+	1ps
+$end
+$scope module sr_latch_tb $end
+$var wire 1 ! Qn $end
+$var wire 1 " Q $end
+$var reg 1 # R $end
+$var reg 1 $ S $end
+$scope module membit $end
+$var wire 1 " q $end
+$var wire 1 ! qn $end
+$var wire 1 # r $end
+$var wire 1 $ s $end
+$upscope $end
+$upscope $end
+$enddefinitions $end
+$comment Show the parameter values. $end
+$dumpall
+$end
+#0
+$dumpvars
+1$
+1#
+0"
+0!
+$end
+#100000
+1!
+0$
+#200000
+0!
+1$
+#300000
+1"
+0#
+#400000
+0"
+1#
+#500000

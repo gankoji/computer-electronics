@@ -1,0 +1,71 @@
+$date
+	Tue Aug 11 21:15:09 2026
+$end
+$version
+	Icarus Verilog
+$end
+$timescale
+	1ps
+$end
+$scope module sr_latch_tb $end
+$var wire 1 ! Q $end
+$var reg 1 " R $end
+$var reg 1 # S $end
+$scope module u_sr_latch $end
+$var wire 1 " I $end
+$var wire 1 ! O $end
+$var wire 1 # S $end
+$var wire 1 $ a $end
+$var wire 1 % b $end
+$var wire 1 & c $end
+$upscope $end
+$upscope $end
+$enddefinitions $end
+$comment Show the parameter values. $end
+$dumpall
+$end
+#0
+$dumpvars
+x&
+x%
+x$
+0#
+0"
+x!
+$end
+#1000
+1%
+1$
+#10000
+1#
+#11000
+0%
+#12000
+1&
+#13000
+0!
+#20000
+0#
+#21000
+1%
+#30000
+1"
+#40000
+0"
+#50000
+1"
+1#
+#51000
+0$
+0%
+#52000
+1%
+1!
+#53000
+0&
+#60000
+0"
+0#
+#61000
+1$
+#70000

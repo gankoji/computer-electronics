@@ -1,0 +1,92 @@
+#! /Users/jacbaile/Workspace/oss-cad-suite/bin/vvp
+:ivl_version "14.0 (devel)" "(s20260301-363-g1d2aa1b6f-dirty)";
+:ivl_delay_selection "TYPICAL";
+:vpi_time_precision - 12;
+:vpi_module "/Users/jacbaile/Workspace/oss-cad-suite/lib/ivl/system.vpi";
+:vpi_module "/Users/jacbaile/Workspace/oss-cad-suite/lib/ivl/vhdl_sys.vpi";
+:vpi_module "/Users/jacbaile/Workspace/oss-cad-suite/lib/ivl/vhdl_textio.vpi";
+:vpi_module "/Users/jacbaile/Workspace/oss-cad-suite/lib/ivl/v2005_math.vpi";
+:vpi_module "/Users/jacbaile/Workspace/oss-cad-suite/lib/ivl/va_math.vpi";
+S_0x104bf64b0 .scope module, "sr_latch_tb" "sr_latch_tb" 2 3;
+ .timescale -9 -12;
+v0x855030140_0 .net "Q", 0 0, L_0x104bfe500;  1 drivers
+v0x8550301e0_0 .var "R", 0 0;
+v0x855030280_0 .var "S", 0 0;
+S_0x104bf6630 .scope module, "u_sr_latch" "memory_bit" 2 11, 3 3 0, S_0x104bf64b0;
+ .timescale -9 -12;
+    .port_info 0 /INPUT 1 "S";
+    .port_info 1 /INPUT 1 "I";
+    .port_info 2 /OUTPUT 1 "O";
+L_0x104bfc5d0 .functor AND 1, v0x855030280_0, v0x8550301e0_0, C4<1>, C4<1>;
+L_0x104bfb1c0/d .functor NOT 1, L_0x104bfc5d0, C4<0>, C4<0>, C4<0>;
+L_0x104bfb1c0 .delay 1 (1000,1000,1000) L_0x104bfb1c0/d;
+L_0x104bfe030 .functor AND 1, L_0x104bfb1c0, v0x855030280_0, C4<1>, C4<1>;
+L_0x104bfe0a0/d .functor NOT 1, L_0x104bfe030, C4<0>, C4<0>, C4<0>;
+L_0x104bfe0a0 .delay 1 (1000,1000,1000) L_0x104bfe0a0/d;
+L_0x104bfe110 .functor AND 1, L_0x104bfe0a0, L_0x104bfe500, C4<1>, C4<1>;
+L_0x104bfe420/d .functor NOT 1, L_0x104bfe110, C4<0>, C4<0>, C4<0>;
+L_0x104bfe420 .delay 1 (1000,1000,1000) L_0x104bfe420/d;
+L_0x104bfe490 .functor AND 1, L_0x104bfb1c0, L_0x104bfe420, C4<1>, C4<1>;
+L_0x104bfe500/d .functor NOT 1, L_0x104bfe490, C4<0>, C4<0>, C4<0>;
+L_0x104bfe500 .delay 1 (1000,1000,1000) L_0x104bfe500/d;
+v0x104bfc530_0 .net "I", 0 0, v0x8550301e0_0;  1 drivers
+v0x104bfbf50_0 .net "O", 0 0, L_0x104bfe500;  alias, 1 drivers
+v0x104bf4990_0 .net "S", 0 0, v0x855030280_0;  1 drivers
+v0x104bf4a30_0 .net *"_ivl_0", 0 0, L_0x104bfc5d0;  1 drivers
+v0x104bf4ad0_0 .net *"_ivl_12", 0 0, L_0x104bfe490;  1 drivers
+v0x104bf4b70_0 .net *"_ivl_4", 0 0, L_0x104bfe030;  1 drivers
+v0x104bf4c10_0 .net *"_ivl_8", 0 0, L_0x104bfe110;  1 drivers
+v0x104bfdf90_0 .net "a", 0 0, L_0x104bfb1c0;  1 drivers
+v0x855030000_0 .net "b", 0 0, L_0x104bfe0a0;  1 drivers
+v0x8550300a0_0 .net "c", 0 0, L_0x104bfe420;  1 drivers
+    .scope S_0x104bf64b0;
+T_0 ;
+    %vpi_call 2 19 "$dumpfile", "sr_latch_tb.vcd" {0 0 0};
+    %vpi_call 2 20 "$dumpvars", 32'sb00000000000000000000000000000000, S_0x104bf64b0 {0 0 0};
+    %vpi_call 2 23 "$display", "Time\011S\011R\011Q\011Qn" {0 0 0};
+    %vpi_call 2 24 "$monitor", "%0tns\011%b\011%b\011%b", $time, v0x855030280_0, v0x8550301e0_0, v0x855030140_0 {0 0 0};
+    %pushi/vec4 0, 0, 1;
+    %store/vec4 v0x855030280_0, 0, 1;
+    %pushi/vec4 0, 0, 1;
+    %store/vec4 v0x8550301e0_0, 0, 1;
+    %delay 10000, 0;
+    %pushi/vec4 1, 0, 1;
+    %store/vec4 v0x855030280_0, 0, 1;
+    %pushi/vec4 0, 0, 1;
+    %store/vec4 v0x8550301e0_0, 0, 1;
+    %delay 10000, 0;
+    %pushi/vec4 0, 0, 1;
+    %store/vec4 v0x855030280_0, 0, 1;
+    %pushi/vec4 0, 0, 1;
+    %store/vec4 v0x8550301e0_0, 0, 1;
+    %delay 10000, 0;
+    %pushi/vec4 0, 0, 1;
+    %store/vec4 v0x855030280_0, 0, 1;
+    %pushi/vec4 1, 0, 1;
+    %store/vec4 v0x8550301e0_0, 0, 1;
+    %delay 10000, 0;
+    %pushi/vec4 0, 0, 1;
+    %store/vec4 v0x855030280_0, 0, 1;
+    %pushi/vec4 0, 0, 1;
+    %store/vec4 v0x8550301e0_0, 0, 1;
+    %delay 10000, 0;
+    %pushi/vec4 1, 0, 1;
+    %store/vec4 v0x855030280_0, 0, 1;
+    %pushi/vec4 1, 0, 1;
+    %store/vec4 v0x8550301e0_0, 0, 1;
+    %delay 10000, 0;
+    %pushi/vec4 0, 0, 1;
+    %store/vec4 v0x855030280_0, 0, 1;
+    %pushi/vec4 0, 0, 1;
+    %store/vec4 v0x8550301e0_0, 0, 1;
+    %delay 10000, 0;
+    %vpi_call 2 55 "$display", "Simulation complete!" {0 0 0};
+    %vpi_call 2 56 "$finish" {0 0 0};
+    %end;
+    .thread T_0;
+# The file index is used to find the file name in the following table.
+:file_names 4;
+    "N/A";
+    "<interactive>";
+    "sr_latch_tb.v";
+    "sr_latch.v";
