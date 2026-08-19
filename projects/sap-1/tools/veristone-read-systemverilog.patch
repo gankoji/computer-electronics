@@ -1,0 +1,109 @@
+diff --git a/res/gate_info.json b/res/gate_info.json
+index 9a579f1..0000000 100644
+--- a/res/gate_info.json
++++ b/res/gate_info.json
+@@ -114,5 +114,29 @@
+                 "z": 5
+             }
+         }
++    },
++    "DFF": {
++        "xDim": 41,
++        "yDim": 5,
++        "zDim": 3,
++        "inputs": {
++            "D": {
++                "x": 0,
++                "y": 1,
++                "z": 0
++            },
++            "C": {
++                "x": 0,
++                "y": 1,
++                "z": 2
++            }
++        },
++        "outputs": {
++            "Q": {
++                "x": 36,
++                "y": 1,
++                "z": 1
++            }
++        }
+     }
+-}
+\ No newline at end of file
++}
+diff --git a/src/main.rs b/src/main.rs
+index d9c0145..0000000 100644
+--- a/src/main.rs
++++ b/src/main.rs
+@@ -1,7 +1,7 @@
+ use std::path::Path;
+ use clap::Parser;
+ 
+-use veristone::{lee, make_blif, mcfunction, points, read_blif};
++use veristone::{make_blif, mcfunction, points, read_blif};
+ 
+ #[derive(Parser, Debug)]
+ #[command(version, about, long_about = None)]
+@@ -16,14 +16,11 @@ fn main() {
+     let blif_buf = make_blif::make_blif_path(verilog_path);
+     let blif_path = blif_buf.as_path();
+     make_blif::generate_blif(verilog_path, Path::new("res/mc.lib"), blif_path, false);
+-    let (gates, wires, inputs, outputs) = read_blif::read_blif(blif_path, read_blif::PlacementAlgo::TimberWolf, false);
++    let (gates, wires, inputs, outputs) = read_blif::read_blif(blif_path, read_blif::PlacementAlgo::DumbGrid { num_cols: 64 }, true);
+     mcfunction::write_mcfunction(
+         &gates, &wires,
+         &vec![mcfunction::GateRule::Template],
+-        mcfunction::RoutingAlgo::Lee(lee::LeeSettings {
+-            padding: points::Point { x: 3, y: 5, z: 3 },
+-            do_rerouting: false
+-        }),
++        mcfunction::RoutingAlgo::Wireless,
+         &inputs,
+         &outputs
+     ).unwrap();
+diff --git a/src/make_blif.rs b/src/make_blif.rs
+index 1a3c451..0000000 100644
+--- a/src/make_blif.rs
++++ b/src/make_blif.rs
+@@ -6,6 +6,7 @@ pub fn generate_blif(verilog_path: &Path, lib_path: &Path, blif_path: &Path, ver
+     let abs_verilog_path = path::absolute(verilog_path).unwrap().into_os_string().into_string().unwrap();
+     let abs_lib_path = path::absolute(lib_path).unwrap().into_os_string().into_string().unwrap();
+     let abs_blif_path = path::absolute(blif_path).unwrap().into_os_string().into_string().unwrap();
++    let source_dir = path::absolute(verilog_path.parent().unwrap()).unwrap().into_os_string().into_string().unwrap();
+ 
+     println!("\n\n=== MAKE BLIF ===\n");
+     println!("Converting {abs_verilog_path}");
+@@ -14,8 +15,8 @@ pub fn generate_blif(verilog_path: &Path, lib_path: &Path, blif_path: &Path, ver
+ 
+     let output = Command::new("yosys")
+         .arg("-p")
+-        .arg(format!("read_verilog \"{abs_verilog_path}\";
+-                      hierarchy -check -auto-top;
++        .arg(format!("read_verilog -sv -I\"{source_dir}\" \"{abs_verilog_path}\";
++                      hierarchy -check -auto-top; flatten;
+                       proc; opt; fsm; opt; memory; opt;
+                       techmap; opt; dfflibmap -liberty \"{abs_lib_path}\";
+                       abc -liberty \"{abs_lib_path}\";
+diff --git a/src/read_blif.rs b/src/read_blif.rs
+index 6c9bf99..0000000 100644
+--- a/src/read_blif.rs
++++ b/src/read_blif.rs
+@@ -99,14 +99,7 @@ pub fn read_blif(blif_path: &Path, placement_algo: PlacementAlgo, connect_io: bool)
+ 
+     add_module_to_graph(&first_module_name.unwrap(), &modules, &mut graph, &mut nets, net_aliases);
+ 
+-    // Draw circuit as SVG graph
+-    println!("\n--- Writing graph to SVG ---");
+-    let graph_dot_str = Dot::new(&graph).to_string();
+-    // println!("{graph_dot_str}");
+-    let format = graphviz_rust::cmd::Format::Svg;
+-    let graph_svg = graphviz_rust::exec_dot(graph_dot_str, vec![format.into()]).unwrap();
+-    let stem = blif_path.file_stem().unwrap().to_str().unwrap();
+-    fs::write(format!("res/graphs/graph_{stem}.svg"), graph_svg).expect("Writing SVG to file:");
++    // SVG graph rendering is intentionally skipped for large designs.
+ 
+     // Place gates & get wire target endpoints
+     let gates_map = place_gates(&graph, placement_algo);
