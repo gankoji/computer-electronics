@@ -28,6 +28,11 @@ The redstone target pins and builds a Veristone checkout, synthesizes
 build/veristone/res/logic_datapack/
 ```
 
+A generated datapack snapshot is checked into
+`minecraft/sap1_datapack/`. That directory is ready to copy to another
+machine; Minecraft users do not need the HDL or Veristone toolchain merely to
+install and run the snapshot.
+
 The generated datapack contains:
 
 - `data/logic/function/build.mcfunction` — places the synthesized circuit
@@ -47,6 +52,14 @@ root. For example, on macOS:
 
 ```sh
 cp -R build/veristone/res/logic_datapack \
+  "$HOME/Library/Application Support/minecraft/saves/<WORLD NAME>/datapacks/sap1"
+```
+
+When using the checked-in snapshot, run the equivalent command from the repo
+root:
+
+```sh
+cp -R minecraft/sap1_datapack \
   "$HOME/Library/Application Support/minecraft/saves/<WORLD NAME>/datapacks/sap1"
 ```
 
@@ -111,8 +124,9 @@ that contains unrelated armor stands.
 
 ## Rebuilding after HDL changes
 
-The generated datapack is a build artifact and is ignored by Git. After
-changing the HDL, regenerate it and copy the new
-`build/veristone/res/logic_datapack` directory into the world again. In
-Minecraft, remove the previous generated circuit before rebuilding to avoid
-leaving stale gates or relay command blocks behind.
+The generated datapack under `build/` is a build artifact and is ignored by
+Git. The checked-in `minecraft/sap1_datapack/` is a portable snapshot. After
+changing the HDL, regenerate the datapack and refresh that snapshot if the new
+hardware should be distributed. In Minecraft, remove the previous generated
+circuit before rebuilding to avoid leaving stale gates or relay command blocks
+behind.
